@@ -1,10 +1,21 @@
 Welcome to the fhe-video-similarity wiki!
 
-
 ## Purpose:
 
+Target Platforms: Linux + Android
+
 1. Upload + Process Video Frames
-2. Store the result via cache/application storage (video, thumbnail, post-processing artifacts)
+2. Store the result via cache/application storage (video, thumbnail)
+3. Transform video into a normalized byte array + store (Preprocessor)
+4. Optionally, encrypt + send?
+5. Calculate Probability Distribution (similarity score)
+
+## TODOs:
+
+- [x] Upload Videos
+- [ ] Store Videos + Metadata
+- [ ] Pre-processor Class
+- [ ] Integrate Probability Distribution: https://github.com/jeffmur/fhe-similarity-score
 
 ```mermaid
 
