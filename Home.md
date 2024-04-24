@@ -14,8 +14,12 @@ Target Platforms: Linux + Android
 
 - [x] Upload Videos
 - [ ] Store Videos + Metadata
+    * Prompt User for: Start Timestamp, Start Frame, End Frame, Video
 - [ ] Pre-processor Class
+    * Convert List[Frames] -> Normalized Byte array (0 - 1) for each second of video
 - [ ] Integrate Probability Distribution: https://github.com/jeffmur/fhe-similarity-score
+- [ ] Integrate Fully Homomorphic Encryption: https://github.com/jeffmur/fhel
+    * Distribution binaries!! (Linux)
 
 ```mermaid
 
