@@ -14,37 +14,25 @@ classDiagram
 
     class Manager {
 
-        upload(): Uploader
-        store(Media): Storage
+        promptUserInput(): ImportMedia
         process(Media): Processor
+        cache(Meta): Manifest
 
     }
 
-    Manager o-- Uploader
-    Manager o-- Storage
+    Manager o-- ImportMedia
     Manager o-- Processor
 
-    class MediaType {
+    class Type {
         <<Enumeration>>
-        video
-        image
+        Video
+        Image
     }
 
 
-    class Uploader {
+    class ImportMedia {
 
-        + selectMedia(MediaType): Media
-        - selectVideo(): Video
-        - selectImage(): Image
-
-    }
-
-
-    class Storage {
-        String primaryKey
-
-        Future<void> save(Media)
-        Future<Media> retrieve(Media)
+        + selectMedia(Type): Media
 
     }
 
@@ -58,7 +46,7 @@ classDiagram
 
 ### Media Types
 
-
+Organize media be imported and cached within Application Storage.
 
 #### Dependencies
 
@@ -68,10 +56,10 @@ classDiagram
 
 classDiagram
 
-    MediaType o-- Meta
-    Image <|-- MediaType
+    UploadedMedia o-- Meta
+    Image <|-- UploadedMedia
     Video o-- Image
-    Video <|-- MediaType
+    Video <|-- UploadedMedia
     Manifest <-- Meta
 
     class Meta {
@@ -86,14 +74,14 @@ classDiagram
 
     }
 
-    class MediaType {
+    class UploadedMedia {
 
         XFile atRest
         DateTime created
         DateTime lastModified
 
         info(): Meta
-        fromBytes(): MediaType
+        fromBytes(): UploadedMedia
 
     }
 
@@ -106,12 +94,11 @@ classDiagram
 
     class Video {
 
-        Duration length
-
         int startFrame
         int endFrame
-        int totalFrames
 
+        duration(): Duration
+        totalFrames(): int
         asBytes(): List~Uint8List~
         trim(Duration, Duration): void
         thumbnail(int): Image
