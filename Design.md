@@ -32,7 +32,7 @@ classDiagram
 
     class ImportMedia {
 
-        + selectMedia(Type): Media
+        selectMedia(Type): Media
 
     }
 
