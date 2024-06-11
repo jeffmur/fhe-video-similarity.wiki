@@ -1,6 +1,9 @@
-Welcome to the fhe-video-similarity wiki!
 
-## Purpose:
+The purpose of this application is to compute the similarity of two encrypted, pre-processed videos.
+
+## Overview
+
+### Purpose:
 
 Target Platforms: Linux + Android
 
@@ -21,81 +24,6 @@ Target Platforms: Linux + Android
 - [ ] Integrate Fully Homomorphic Encryption: https://github.com/jeffmur/fhel
     * Distribution binaries!! (Linux)
 
-```mermaid
+### Use Cases
 
-classDiagram
-
-    class Media {
-        <<Abstract>>
-
-        XFile file
-        Uint8List buffer
-
-    }
-
-    class Image {
-
-        Widget preview()
-    
-    }
-
-    class Video {
-
-        Image thumbnail
-        Duration duration
-        int frameCount
-        
-        generateThumbnail(Video): Image
-    }
-
-    Media <|-- Image: inherits
-
-    Image *-- Video: thumbnail
-    Media <|-- Video: inherits
-
-
-    class Manager {
-
-        String primaryStorageKey
-
-        upload(): Uploader
-        store(Media): Storage
-        process(Media): Processor
-        
-    }
-
-    Manager o-- Uploader
-    Manager o-- Storage
-    Manager o-- Processor
-
-    class MediaType {
-        <<Enumeration>>
-        video
-        image
-    }
-
-
-    class Uploader {
-
-        + selectMedia(MediaType): Media
-        - selectVideo(): Video
-        - selectImage(): Image
-
-    }
-
-
-    class Storage {
-        String primaryKey
-
-        Future<void> save(Media)
-        Future<Media> retrieve(Media)
-
-    }
-
-    class Processor {
-
-        normalizedByteArray(Video): Uint8List
-
-    }
-
-```
+As a user, I would like to upload + cache videos onto the app.
