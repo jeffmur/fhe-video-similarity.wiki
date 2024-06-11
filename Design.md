@@ -81,14 +81,14 @@ classDiagram
         DateTime lastModified
 
         info(): Meta
-        fromBytes(): UploadedMedia
+        asBytes(): Uint8List
+        fromBytes(Uint8List): UploadedMedia
 
     }
 
     class Image {
 
         [int, int] dimensions
-        asBytes(): Uint8List
 
     }
 
@@ -99,7 +99,7 @@ classDiagram
 
         duration(): Duration
         totalFrames(): int
-        asBytes(): List~Uint8List~
+        asFrames(): List~Uint8List~
         trim(Duration, Duration): void
         thumbnail(int): Image
 
