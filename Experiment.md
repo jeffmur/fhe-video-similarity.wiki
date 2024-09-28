@@ -20,8 +20,11 @@ Encryption Parameters:
 # Experiment 1: RGB Color from YouTube
 
 Source: https://www.youtube.com/watch?v=LT-oNf3A7IU (RGB Color)
+
 Video Duration: 15 minutes
+
 Frame Rate: 60 FPS
+
 Resolution: 720p
 
 ## Scenario 1: Fade Single Color
@@ -64,6 +67,7 @@ However, when comparing the Exchanged Ciphertext, trimming is performed after th
 # Experiment 2: Static Video from ffmpeg
 
 Using ffmpeg to generate static colored videos with no audio.
+
 Resolution: 720p
 
 ## Scenario 1: Black and White
