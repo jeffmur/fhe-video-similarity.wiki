@@ -61,12 +61,12 @@ The principal design of GhostPeerShare is to provide a modular design and interf
 
 > Note: This does not contain all classes, but only a few to demonstrate the structure and organization of the application.
 
-[Video](./Video.md): Supported media type with appropriate pre-processing methods.
+[Video](Video.md): Supported media type with appropriate pre-processing methods.
 
-[Manifest](./Manifest.md): Organize and cache artifacts to the Application Directory.
+[Manifest](Manifest.md): Organize and cache artifacts to the Application Directory.
 
-[Share](./Share.md): Facilitate the exchange of videos between peers.
+[Share](Share.md): Facilitate the exchange of videos between peers.
 
-[Experiment](./Experiment.md): Define and execute scenarios to test the application & performance.
+[Experiment](Experiment.md): Define and execute scenarios to test the application & performance.
 
 
