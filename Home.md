@@ -61,7 +61,7 @@ The principal design of GhostPeerShare is to provide a modular design and interf
 
 > Note: This does not contain all classes, but only a few to demonstrate the structure and organization of the application.
 
-[Video](/Video): Supported media type with appropriate pre-processing methods.
+[Video](wiki/video): Supported media type with appropriate pre-processing methods.
 
 [Manifest](Manifest.md): Organize and cache artifacts to the Application Directory.
 
