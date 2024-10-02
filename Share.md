@@ -91,7 +91,7 @@ sequenceDiagram
 
 GhostPeerShare computes KLD, Bhattacharyya Coefficient, and Cramer Distance similarity scores for comparison metrics.
 
-A Probability Distribution Array (PDF) is created from the video frames, see [Video.md](./Video.md) for more information.
+A Probability Distribution Array (PDF) is created from the video frames, see [Video](wiki/video) for more information.
 
 ```mermaid
 ---
