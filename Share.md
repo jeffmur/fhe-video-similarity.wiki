@@ -100,10 +100,10 @@ title: Step 1 - Export Ciphertext Zip
 
 flowchart LR
     A[meta.json] -->|JSON String| B[ExportCiphertextVideoZip]
-    C[kld.enc] -->|Normalized Byte Array| B
-    D[kld_log.enc] -->|"Log(Normalized Byte Array)"| B
-    E[bhattacharyya_sqrt.enc] -->|"SQRT(Normalized Byte Array)"| B
-    F[cramer.enc] -->|"CDF(Normalized Byte Array)"| B
+    C[kld.enc] -->|PDF| B
+    D[kld_log.enc] -->|"Log of PDF"| B
+    E[bhattacharyya_sqrt.enc] -->|"Square root of PDF"| B
+    F[cramer.enc] -->|"CDF derived from PDF"| B
 
 ```
 <br>
