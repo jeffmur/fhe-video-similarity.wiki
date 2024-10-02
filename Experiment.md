@@ -25,6 +25,7 @@ Encryption Parameters:
 - Encode Scalar: 2^40
 - qSizes: [60, 40, 40, 60]
 
+---
 
 # Experiment 1: Static Colors
 
@@ -71,7 +72,7 @@ Duration: 5 minutes, 8 seconds
 
 Fade a single color, every 15 seconds consisting of 6 colors in total.
 
-### Test 1: Trim & Alignment
+### Test 1: Alignment
 
 Compare different segments of the same video to determine the impact of trimming on the similarity score.
 
@@ -126,7 +127,7 @@ Duration: 5 minutes, 50 seconds
 
 Moving bars of single colors, moving right every 2 seconds.
 
-### Test 1: Trim & Alignment
+### Test 1: Alignment
 
 Compare different segments of the same video to determine the impact of trimming on the similarity score.
 
@@ -166,5 +167,33 @@ while the moving bars will have a changing distribution.
     * 0.5 <= KLD >= 0.6
     * 0.4 <= Bhattacharyya Coefficent <= 0.5
     * 0.4 <= Cramer Distance <= 0.5
+
+## Scenario 3: Moving Multiple Colors
+
+Duration: 3 minutes, 59 seconds
+
+Moving bars of multiple colors (Red, Green, Blue), moving left every 1 second.
+
+### Test 1: Compare to Static Color
+
+Compare a static color to moving bars to determine the similarity score between the two.
+
+#### Assertion 1: Black 100s
+
+* Hypothesis: The score should indicate low similarity, as static color will have little variation,
+while the moving bars will have a changing distribution.
+
+#### Assertion 2: White 100s
+
+* Hypothesis: The score should match the previous assertion, as the distribution of the static color is the same.
+while the moving bars will have a changing distribution.
+
+### Test 2: Compare to Moving Single Color
+
+Compare moving bars of single colors to moving bars of multiple colors to determine the similarity score between the two.
+
+#### Assertion 1: Moving Single Color 100s
+
+* Hypothesis: The score should indicate low similarity, as the distribution of the moving bars of multiple colors will have more variation.
 
 ---
