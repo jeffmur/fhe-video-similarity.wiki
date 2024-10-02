@@ -11,60 +11,22 @@ Assertion Metrics:
 * SSO - Compare First / Last Frames
 * SSO - Compare Random Half
 
+Similarity Score Indicators:
+* Kullback-Leibler Divergence (KLD) - A measure of how one probability distribution diverges from a second, expected probability distribution.
+> Range from 0 to infinity, where 0 indicates that the two distributions are identical.
+* Bhattacharyya Coefficient - The probability of overlap between two distributions bounded between 0 and 1.
+> Bounded between 0 and 1, where 1 indicates that the two distributions are identical.
+* Cramer Distance - A measure of the similarity between two statistical samples.
+> Bounded between 0 and 1, where 1 indicates that the two samples are identical.
+
 Encryption Parameters:
 - Cryptosystem: CKKS
 - Polynomial Degree: 4096
 - Encode Scalar: 2^40
 - qSizes: [60, 40, 40, 60]
 
-# Experiment 1: RGB Color from YouTube
 
-Source: https://www.youtube.com/watch?v=LT-oNf3A7IU (RGB Color)
-
-Video Duration: 15 minutes
-
-Frame Rate: 60 FPS
-
-Resolution: 720p
-
-## Scenario 1: Fade Single Color
-
-Duration: 5 minutes, 8 seconds
-
-Fade a single color, every 15 seconds consisting of 6 colors in total.
-
-### Test 1: Trim Impact on Similarity Score
-
-Compare different segments of the same video to determine the impact of trimming on the similarity score.
-
-The trimming implementation is performed before normalization, so that every normalized byte array sums to 1.
-However, when comparing the Exchanged Ciphertext, trimming is performed after the normalized byte array is encrypted, so this can negatively impact the similarity score.
-
-#### Assertion 1: First 14 seconds vs. Next 14 seconds of video
-
-* Hypothesis: The same frames are repeated every 15 seconds, so these segments should be identical.
-* Expected Similarity Scores:
-    * 0.0  <= KLD >= 0.05
-    * 0.95 <= Bhattacharyya Coefficent >= 1.0
-    * 0.95 <= Cramer Distance >= 1.0
-
-#### Assertion 2: Offset by 2 seconds of 14 second segments
-
-* Hypothesis: The single color offset should slightly negatively impact the similarity score from the previous assertion.
-* Expected Similarity Scores:
-    * 0.0  <= KLD >= 0.05
-    * 0.9  <= Bhattacharyya Coefficent >= 0.95
-    * 0.9  <= Cramer Distance >= 0.95
-
-#### Assertion 3: First 7 seconds vs. Next 7 seconds of video
-
-* Hypothesis: Comparing different color intensities should have a significant impact on the similarity score.
-* Expected Similarity Scores:
-    * 0.5  <= KLD >= 0.6
-    * 0.95 <= Bhattacharyya Coefficent >= 1.0
-    * 0.8  <= Cramer Distance >= 0.9
-
-# Experiment 2: Static Video from ffmpeg
+# Experiment 1: Static Colors
 
 Using ffmpeg to generate static colored videos with no audio.
 
@@ -83,12 +45,126 @@ ffmpeg -f lavfi -i color=c=black:s=1280x720 -c:v libx264 -t 10 -pix_fmt yuv420p 
 ffmpeg -f lavfi -i color=c=white:s=1280x720 -c:v libx264 -t 10 -pix_fmt yuv420p -an White_720p.mp4
 ```
 
-#### Assertion 1: Full Video Comparison
+#### Assertion 1: 100% Similarity
 
-* Hypothesis: The similarity score should be 0.0 for all metrics.
+* Hypothesis: The score should indicate high similarity between the two videos, as the segment distribution will not change.
+* Expected Similarity Scores:
+    * 0.0  <= KLD >= 0.01
+    * 0.99  <= Bhattacharyya Coefficent >= 1
+    * 0.99  <= Cramer Distance >= 1
+
+---
+
+# Experiment 2: RGB Color from YouTube
+
+Source: https://www.youtube.com/watch?v=LT-oNf3A7IU (RGB Color)
+
+Video Duration: 15 minutes
+
+Frame Rate: 60 FPS
+
+Resolution: 720p
+
+## Scenario 1: Fade Single Color
+
+Duration: 5 minutes, 8 seconds
+
+Fade a single color, every 15 seconds consisting of 6 colors in total.
+
+### Test 1: Trim & Alignment
+
+Compare different segments of the same video to determine the impact of trimming on the similarity score.
+
+#### Assertion 1: First 14s vs. Next 14s of video
+
+* Hypothesis: The same frames are repeated every 15 seconds, so these segments should be identical.
+* Expected Similarity Scores:
+    * 0.0  <= KLD >= 0.01
+    * 0.99 <= Bhattacharyya Coefficent >= 1.0
+    * 0.99 <= Cramer Distance >= 1.0
+
+#### Assertion 2: Offset by 2s of 14s segments
+
+* Hypothesis: The single color offset should slightly reduce the similarity score from the previous assertion.
 * Expected Similarity Scores:
     * 0.0  <= KLD >= 0.05
-    * 0.0  <= Bhattacharyya Coefficent >= 0.05
-    * 0.0  <= Cramer Distance >= 0.05
+    * 0.90 <= Bhattacharyya Coefficent >= 0.95
+    * 0.90 <= Cramer Distance >= 0.95
 
-## Scenario 2: Red and Green
+#### Assertion 3: First 7s vs. Next 7s of video
+
+* Hypothesis: Comparing different colors should slightly reduce the similarity score from the previous assertions.
+* Expected Similarity Scores:
+    * 0.0  <= KLD >= 0.05
+    * 0.90 <= Bhattacharyya Coefficent >= 0.95
+    * 0.90 <= Cramer Distance >= 0.95
+
+#### Test 2: Compare to Static Color
+
+Compare a static color to a fading color to determine the similarity score between the two.
+
+#### Assertion 1: Black 10s
+
+* Hypothesis: The score should indicate low similarity, as static color will have little variation,
+while the fading color will have a changing distribution.
+* Expected Similarity Scores:
+    * 0.5 <= KLD >= 0.6
+    * 0.4 <= Bhattacharyya Coefficent <= 0.5
+    * 0.4 <= Cramer Distance <= 0.5
+
+#### Assertion 2: White 10s
+
+* Hypothesis: The score should match the previous assertion, as the distribution of the static color is the same.
+* Expected Similarity Scores:
+    * 0.5 <= KLD >= 0.6
+    * 0.4 <= Bhattacharyya Coefficent <= 0.5
+    * 0.4 <= Cramer Distance <= 0.5
+
+## Scenario 2: Moving Single Color
+
+Duration: 5 minutes, 50 seconds
+
+Moving bars of single colors, moving right every 2 seconds.
+
+### Test 1: Trim & Alignment
+
+Compare different segments of the same video to determine the impact of trimming on the similarity score.
+
+#### Assertion 1: First 100s vs. Next 100s of video
+
+* Hypothesis: The bars move at the same pace every 2 seconds, so these distributions should be identical.
+* Expected Similarity Scores:
+    * 0.0  <= KLD >= 0.01
+    * 0.99 <= Bhattacharyya Coefficent >= 1.0
+    * 0.99 <= Cramer Distance >= 1.0
+
+#### Assertion 2: Offset by 2s of 100s segments
+
+* Hypothesis: The moving bars offset should slightly reduce the similarity score from the previous assertion.
+* Expected Similarity Scores:
+    * 0.0  <= KLD >= 0.05
+    * 0.90 <= Bhattacharyya Coefficent >= 0.95
+    * 0.90 <= Cramer Distance >= 0.95
+
+### Test 2: Compare to Static Color
+
+Compare a static color to moving bars to determine the similarity score between the two.
+
+#### Assertion 1: Black 100s
+
+* Hypothesis: The score should indicate low similarity, as static color will have little variation,
+while the moving bars will have a changing distribution.
+* Expected Similarity Scores:
+    * 0.5 <= KLD >= 0.6
+    * 0.4 <= Bhattacharyya Coefficent <= 0.5
+    * 0.4 <= Cramer Distance <= 0.5
+
+#### Assertion 2: White 100s
+
+* Hypothesis: The score should match the previous assertion, as the distribution of the static color is the same.
+* Expected Similarity Scores:
+    * 0.5 <= KLD >= 0.6
+    * 0.4 <= Bhattacharyya Coefficent <= 0.5
+    * 0.4 <= Cramer Distance <= 0.5
+
+---
