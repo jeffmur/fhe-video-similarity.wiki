@@ -13,7 +13,7 @@ Assertion Metrics:
 * SSO - Compare Random Half
 
 Similarity Score Indicators:
-* Kullback-Leibler Divergence (KLD) - A measure of how one probability distribution diverges from a second, expected probability distribution.
+* Kullback-Leibler Divergence (KLD) - A measure of how one probability distribution diverges from a second probability distribution.
 > Range from 0 to infinity, where 0 indicates that the two distributions are identical.
 * Bhattacharyya Coefficient - The probability of overlap between two distributions bounded between 0 and 1.
 > Bounded between 0 and 1, where 1 indicates that the two distributions are identical.
