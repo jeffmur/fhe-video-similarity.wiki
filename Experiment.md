@@ -193,7 +193,7 @@ while the moving bars will have a changing distribution.
 
 Compare moving bars of single colors to moving bars of multiple colors to determine the similarity score between the two.
 
-#### Assertion 1: Moving Single Color 100s
+#### Assertion 1: Single Color 100s
 
 * Hypothesis: The score should indicate low similarity, as the distribution of the moving bars of multiple colors will have more variation.
 
