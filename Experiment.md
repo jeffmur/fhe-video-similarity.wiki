@@ -53,17 +53,13 @@ The original paper compares the similarity score between video and pcap pre-proc
 
 * Hypothesis: The standard deviation should be identical between the two implementations.
 
-#### Assertion 2: Average
-
-* Hypothesis: The average should be identical between the two implementations.
-
-#### Assertion 3: Jaccard Index
+#### Assertion 2: Jaccard Index
 
 The Jaccard Index is a measure of similarity between two sets. The Jaccard Index is defined as the size of the intersection divided by the size of the union of two sets. Range from 0 to 1, where 1 indicates that the two sets are identical.
 
 * Hypothesis: The Jaccard Index should be close to 1
 
-#### Assertion 4: Cosine Similarity
+#### Assertion 3: Cosine Similarity
 
 Cosine Similarity is a measure of similarity between two non-zero vectors of an inner product space that measures the cosine of the angle between them. Range from -1 to 1, where 1 indicates that the two vectors are identical.
 
