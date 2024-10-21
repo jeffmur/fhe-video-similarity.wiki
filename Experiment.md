@@ -28,7 +28,52 @@ Encryption Parameters:
 
 ---
 
-# Experiment 1: Static Colors
+# Experiment 1: Similarity Score Derivation
+
+Using the pre-processed video frames from SSO, measure the variation in similarity scores between implementations.
+
+## Scenerio 1: Kullback-Leibler Divergence (KLD)
+
+SSO implementation uses [entropy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html) adds epsilon for frames with value of zero. In Dart, we follow the same approach, however we are unable to use the same library.
+
+```
+Calculate the Shannon entropy/relative entropy of given distribution(s).
+If only probabilities pk are given, the Shannon entropy is calculated as H = -sum(pk * log(pk)).
+
+If qk is not None, then compute the relative entropy D = sum(pk * log(pk / qk)). This quantity is also known as the Kullback-Leibler divergence.
+
+This routine will normalize pk and qk if they don’t sum to 1.
+```
+
+### Test 1: Video and Pcap Comparison
+
+The original paper compares the similarity score between video and pcap pre-processed frames to detect streaming video devices on the network.
+
+#### Assertion 1: Standard Deviation
+
+* Hypothesis: The standard deviation should be identical between the two implementations.
+
+#### Assertion 2: Average
+
+* Hypothesis: The average should be identical between the two implementations.
+
+#### Assertion 3: Jaccard Index
+
+The Jaccard Index is a measure of similarity between two sets. The Jaccard Index is defined as the size of the intersection divided by the size of the union of two sets. Range from 0 to 1, where 1 indicates that the two sets are identical.
+
+* Hypothesis: The Jaccard Index should be close to 1
+
+#### Assertion 4: Cosine Similarity
+
+Cosine Similarity is a measure of similarity between two non-zero vectors of an inner product space that measures the cosine of the angle between them. Range from -1 to 1, where 1 indicates that the two vectors are identical.
+
+* Hypothesis: The Cosine Similarity should be close to 1
+
+## Scenario 2: Cramer Distance
+
+Same Test and Assertion as KLD, however the implementation was based on https://arxiv.org/pdf/1705.10743.pdf for SSO and for this project.
+
+# Experiment 2: Static Colors
 
 Using ffmpeg to generate static colored videos with no audio.
 
@@ -57,7 +102,7 @@ ffmpeg -f lavfi -i color=c=white:s=1280x720 -c:v libx264 -t 10 -pix_fmt yuv420p 
 
 ---
 
-# Experiment 2: RGB Color from YouTube
+# Experiment 3: RGB Color from YouTube
 
 Source: https://www.youtube.com/watch?v=LT-oNf3A7IU (RGB Color)
 
