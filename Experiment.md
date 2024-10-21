@@ -73,7 +73,35 @@ Cosine Similarity is a measure of similarity between two non-zero vectors of an 
 
 Same Test and Assertion as KLD, however the implementation was based on https://arxiv.org/pdf/1705.10743.pdf for SSO and for this project.
 
-# Experiment 2: Static Colors
+
+
+# Experiment 2: Field of View
+
+Generate a F1 score, Precision, and Recall using the same methodology as the original paper. An interesting finding is that the original paper was able to detect similar videos, from different angles, with 96% accuracy.
+
+Record 3 videos, 20 minutes, of the same moving object from different angles and compare the similarity score between the videos.
+
+Split the videos into 1 minutes segments and perform an exhaustive comparison between the segments.
+
+Target Platform: Linux
+
+## Scenario 1: 0 Degree vs. 90 Degree
+
+### Test 1: Supervised Learning (ANN)
+
+Train a supervised learning model to detect the similarity between the videos.
+
+#### Assertion 1: F1 Score
+
+#### Assertion 2: Precision
+
+#### Assertion 3: Recall
+
+## Scenario 2: 0 Degree vs. 180 Degree
+
+## Scenario 3: 90 Degree vs. 180 Degree
+
+# Experiment 3: Static Colors
 
 Using ffmpeg to generate static colored videos with no audio.
 
@@ -102,7 +130,7 @@ ffmpeg -f lavfi -i color=c=white:s=1280x720 -c:v libx264 -t 10 -pix_fmt yuv420p 
 
 ---
 
-# Experiment 3: RGB Color from YouTube
+# Experiment 4: RGB Color from YouTube
 
 Source: https://www.youtube.com/watch?v=LT-oNf3A7IU (RGB Color)
 
